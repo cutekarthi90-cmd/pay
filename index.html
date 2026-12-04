@@ -261,9 +261,28 @@
       <div class="bill-meta" id="displayBill">🧾 Bill: #---</div>
     </div>
 
+    <!-- QR Code Section (Primary - Works 100% without Payment Error) -->
+    <div style="padding: 20px 20px 4px; text-align: center;">
+      <div class="section-title" style="margin-bottom: 10px;">QR Code Scan செய்து Pay செய்யவும் (Recommended)</div>
+      <div class="qr-wrapper" style="margin-top: 0;">
+        <div id="qrcode"></div>
+        <button onclick="downloadQr()" class="copy-btn" style="margin-top: 12px; padding: 8px 16px; font-size: 13px; border-radius: 10px;">
+          ⬇️ Download QR Code (GPay / PhonePe Gallery-ல் Upload செய்ய)
+        </button>
+      </div>
+    </div>
+
+    <!-- UPI ID Copy Section -->
+    <div style="padding: 12px 20px 4px; display: flex; justify-content: center;">
+      <div class="upi-id-box" style="margin-top: 0;">
+        <div>UPI ID: <span class="upi-id-text" id="displayVpa">9715722499@okbizaxis</span></div>
+        <button class="copy-btn" onclick="copyUpi()">Copy</button>
+      </div>
+    </div>
+
     <!-- 1-Click Pay Buttons -->
-    <div class="actions-container">
-      <div class="section-title">தங்களின் செயலியைத் தேர்ந்தெடுக்கவும் (Tap to Pay)</div>
+    <div class="actions-container" style="padding-top: 16px;">
+      <div class="section-title">அல்லது செயலியைத் தேர்ந்தடுக்கவும் (Tap to Pay)</div>
       <div class="btn-group">
         
         <!-- Google Pay Button -->
@@ -310,14 +329,6 @@
           <svg class="arrow-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
         </a>
 
-      </div>
-    </div>
-
-    <!-- UPI ID Copy Section -->
-    <div style="padding: 0 20px 16px;">
-      <div class="upi-id-box" style="margin-top: 0;">
-        <div>UPI ID: <span class="upi-id-text" id="displayVpa">9715722499@okbizaxis</span></div>
-        <button class="copy-btn" onclick="copyUpi()">Copy</button>
       </div>
     </div>
 
@@ -374,6 +385,29 @@
     document.getElementById('btnPhonePe').href = phonepeUri;
     document.getElementById('btnPaytm').href = paytmUri;
     document.getElementById('btnOther').href = standardUpi;
+
+    // 5. Render Dynamic UPI QR Code
+    new QRCode(document.getElementById('qrcode'), {
+      text: standardUpi,
+      width: 210,
+      height: 210,
+      colorDark: '#0f172a',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.M
+    });
+
+    function downloadQr() {
+      const canvas = document.querySelector('#qrcode canvas');
+      const img = document.querySelector('#qrcode img');
+      const dataUrl = canvas ? canvas.toDataURL('image/png') : (img ? img.src : null);
+      if (!dataUrl) return;
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = `Udhayam_Pay_${cleanRef}.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
 
     function copyUpi() {
       navigator.clipboard.writeText(vpa).then(() => {
