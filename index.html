@@ -273,62 +273,15 @@
     </div>
 
     <!-- UPI ID Copy Section -->
-    <div style="padding: 12px 20px 4px; display: flex; justify-content: center;">
+    <div style="padding: 12px 20px 16px; display: flex; flex-direction: column; align-items: center; gap: 12px;">
       <div class="upi-id-box" style="margin-top: 0;">
         <div>UPI ID: <span class="upi-id-text" id="displayVpa">9715722499@okbizaxis</span></div>
         <button class="copy-btn" onclick="copyUpi()">Copy</button>
       </div>
-    </div>
-
-    <!-- 1-Click Pay Buttons -->
-    <div class="actions-container" style="padding-top: 16px;">
-      <div class="section-title">அல்லது செயலியைத் தேர்ந்தடுக்கவும் (Tap to Pay)</div>
-      <div class="btn-group">
-        
-        <!-- Google Pay Button -->
-        <a id="btnGPay" href="#" class="pay-btn btn-gpay">
-          <div class="btn-left">
-            <div class="app-icon">
-              <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98Z"/></svg>
-            </div>
-            <span>Pay with Google Pay</span>
-          </div>
-          <svg class="arrow-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
-        </a>
-
-        <!-- PhonePe Button -->
-        <a id="btnPhonePe" href="#" class="pay-btn btn-phonepe">
-          <div class="btn-left">
-            <div class="app-icon">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#5F259F"/><path d="M15.5 8h-3c-1.1 0-2 .9-2 2v7h2.5v-3h1.8l1.7 3H19l-2-3.4c.9-.4 1.5-1.4 1.5-2.6 0-1.7-1.3-3-3-3zm-.2 3.8h-1.8v-1.6h1.8c.4 0 .8.3.8.8s-.4.8-.8.8z" fill="#FFF"/></svg>
-            </div>
-            <span>Pay with PhonePe</span>
-          </div>
-          <svg class="arrow-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
-        </a>
-
-        <!-- Paytm Button -->
-        <a id="btnPaytm" href="#" class="pay-btn btn-paytm">
-          <div class="btn-left">
-            <div class="app-icon">
-              <svg viewBox="0 0 24 24"><path fill="#002E6E" d="M3 4h18v16H3z"/><path fill="#00BAF2" d="M6 7h3v10H6zM11 7h5v2.5h-5zM11 11h4v2.5h-4zM11 14.5h5V17h-5z"/></svg>
-            </div>
-            <span>Pay with Paytm</span>
-          </div>
-          <svg class="arrow-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
-        </a>
-
-        <!-- Other UPI Apps -->
-        <a id="btnOther" href="#" class="pay-btn btn-other">
-          <div class="btn-left">
-            <div class="app-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-            </div>
-            <span>Other UPI Apps (Cred, BHIM)</span>
-          </div>
-          <svg class="arrow-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
-        </a>
-
+      <div style="font-size: 12px; color: #475569; text-align: center; line-height: 1.5; max-width: 340px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px;">
+        ✅ <b>எப்படி Pay செய்வது?</b><br>
+        1) வேற Phone-ல இருந்து மேலே உள்ள QR Code-ஐ Scan பண்ணுங்க<br>
+        2) அல்லது <b>Copy</b> அழுத்தி GPay / PhonePe-ல UPI ID-க்கு Pay பண்ணுங்க
       </div>
     </div>
 
@@ -359,34 +312,12 @@
 
     document.getElementById('displayVpa').innerText = vpa;
 
-    // 3. Construct Standard and App-Specific UPI URIs
+    // 3. Construct Standard UPI URI for QR Code
     const encodedPayee = encodeURIComponent(payeeName);
     const note = encodeURIComponent(billNo ? `Bill ${billNo}` : 'Bill Payment');
     const standardUpi = `upi://pay?pa=${vpa}&pn=${encodedPayee}&am=${amount}&cu=INR&tn=${note}`;
 
-    // App Specific Deep Link Schemes:
-    // Android Intent schemes directly bypass browser choice & launch target app without WhatsApp interception
-    const isAndroid = /android/i.test(navigator.userAgent);
-
-    const gpayUri = isAndroid
-      ? `intent://pay?pa=${vpa}&pn=${encodedPayee}&am=${amount}&cu=INR&tn=${note}#Intent;scheme=upi;package=com.google.android.apps.nbu.paisa.user;end`
-      : `tez://upi/pay?pa=${vpa}&pn=${encodedPayee}&am=${amount}&cu=INR&tn=${note}`;
-
-    const phonepeUri = isAndroid
-      ? `intent://pay?pa=${vpa}&pn=${encodedPayee}&am=${amount}&cu=INR&tn=${note}#Intent;scheme=upi;package=com.phonepe.app;end`
-      : `phonepe://pay?pa=${vpa}&pn=${encodedPayee}&am=${amount}&cu=INR&tn=${note}`;
-
-    const paytmUri = isAndroid
-      ? `intent://pay?pa=${vpa}&pn=${encodedPayee}&am=${amount}&cu=INR&tn=${note}#Intent;scheme=upi;package=net.one97.paytm;end`
-      : `paytmmp://pay?pa=${vpa}&pn=${encodedPayee}&am=${amount}&cu=INR&tn=${note}`;
-
-    // 4. Attach Links to Buttons
-    document.getElementById('btnGPay').href = gpayUri;
-    document.getElementById('btnPhonePe').href = phonepeUri;
-    document.getElementById('btnPaytm').href = paytmUri;
-    document.getElementById('btnOther').href = standardUpi;
-
-    // 5. Render Dynamic UPI QR Code
+    // 4. Render Dynamic UPI QR Code
     new QRCode(document.getElementById('qrcode'), {
       text: standardUpi,
       width: 210,
